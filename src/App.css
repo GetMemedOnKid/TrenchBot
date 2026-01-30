@@ -1,0 +1,74 @@
+/* App-specific styles */
+
+/* Ensure smooth section transitions */
+section {
+  will-change: transform, opacity;
+}
+
+/* Prevent text selection during scroll animations */
+.no-select {
+  user-select: none;
+}
+
+/* Custom button hover effects */
+button {
+  transition: all 0.3s ease;
+}
+
+/* Ensure images don't overflow */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Card hover lift effect */
+.pricing-card {
+  will-change: transform;
+}
+
+/* Dashboard table row hover */
+.dashboard-row {
+  transition: background-color 0.2s ease;
+}
+
+.dashboard-row:hover {
+  background-color: rgba(255, 71, 87, 0.05);
+}
+
+/* Link underline animation */
+a {
+  position: relative;
+}
+
+a.animated-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: #FF4757;
+  transition: width 0.3s ease;
+}
+
+a.animated-link:hover::after {
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .grid-bg {
+    background-size: 30px 30px;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
