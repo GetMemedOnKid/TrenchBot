@@ -41,6 +41,7 @@ export default function Navigation() {
     { label: 'Features', href: '#features' },
     { label: 'Stats', href: '#stats' },
     { label: 'Pricing', href: '#pricing' },
+    { label: 'Demo', href: '/demo', isRoute: true },
     { label: 'Docs', href: '/docs', isRoute: true },
   ];
 
