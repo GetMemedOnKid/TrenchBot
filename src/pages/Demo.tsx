@@ -9,25 +9,20 @@ import {
   Shield,
   AlertTriangle,
   CheckCircle,
-  XCircle,
   Clock,
   TrendingUp,
-  TrendingDown,
   Activity,
   Cpu,
   Radio,
   Target,
   Eye,
-  Lock,
   Wallet,
   BarChart3,
   PieChart,
   RefreshCw,
   Bell,
   Settings,
-  ChevronRight,
   Flame,
-  Snowflake,
   CircleDot
 } from 'lucide-react';
 
@@ -73,7 +68,7 @@ interface WalletHolding {
 export default function Demo() {
   const [activeTab, setActiveTab] = useState<'signals' | 'portfolio' | 'trades'>('signals');
   const [signals, setSignals] = useState<TokenSignal[]>([]);
-  const [isScanning, setIsScanning] = useState(true);
+  const [isScanning] = useState(true);
   const [scanCount, setScanCount] = useState(1247);
   const [alertCount, setAlertCount] = useState(3);
 
