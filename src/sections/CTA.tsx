@@ -58,7 +58,7 @@ export default function CTA() {
         ref={robotRef}
         src="/images/closing_robot.png"
         alt="ClenchBot"
-        className="absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 w-[46vw] max-w-[680px] z-10 object-contain"
+        className="absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 w-[54vw] h-auto max-w-[750px] z-10 object-contain"
       />
 
       {/* Title */}

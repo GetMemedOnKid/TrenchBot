@@ -61,7 +61,7 @@ export default function Hero() {
         ref={robotRef}
         src="/images/hero_robot.png"
         alt="ClenchBot"
-        className="absolute left-1/2 top-[22%] -translate-x-1/2 -translate-y-1/2 w-[32vw] max-w-[360px] z-30 object-contain opacity-0"
+        className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[60vw] h-auto max-w-[850px] z-10 object-contain opacity-0"
       />
 
       {/* Title below robot */}
