@@ -52,7 +52,7 @@ export default function Hero() {
       className="relative isolate w-full h-screen overflow-hidden snap-start snap-always"
     >
       {/* Background glow behind robot */}
-      <div className="absolute left-1/2 top-[18%] -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vw] max-w-[400px] max-h-[400px]">
+      <div className="absolute left-1/2 top-[22%] -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vw] max-w-[500px] max-h-[500px]">
         <div className="w-full h-full rounded-full bg-claw/10 blur-[120px]" />
       </div>
 
@@ -61,13 +61,13 @@ export default function Hero() {
         ref={robotRef}
         src="/images/hero_robot.png"
         alt="ClenchBot"
-        className="absolute left-1/2 top-[18%] -translate-x-1/2 -translate-y-1/2 w-[24vw] max-w-[280px] z-30 object-contain opacity-0"
+        className="absolute left-1/2 top-[22%] -translate-x-1/2 -translate-y-1/2 w-[32vw] max-w-[360px] z-30 object-contain opacity-0"
       />
 
       {/* Title below robot */}
       <h1
         ref={titleRef}
-        className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 font-display text-[clamp(44px,8vw,120px)] font-bold uppercase tracking-tight text-claw z-20 text-glow whitespace-nowrap opacity-0"
+        className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 font-display text-[clamp(44px,8vw,120px)] font-bold uppercase tracking-tight text-claw z-20 text-glow whitespace-nowrap opacity-0"
       >
         ClenchBot
       </h1>
@@ -75,7 +75,7 @@ export default function Hero() {
       {/* Subtitle */}
       <p
         ref={subtitleRef}
-        className="absolute left-1/2 top-[62%] -translate-x-1/2 w-[min(52vw,720px)] text-center text-text-secondary text-[clamp(14px,1.2vw,18px)] leading-relaxed z-20 opacity-0"
+        className="absolute left-1/2 top-[67%] -translate-x-1/2 w-[min(52vw,720px)] text-center text-text-secondary text-[clamp(14px,1.2vw,18px)] leading-relaxed z-20 opacity-0"
       >
         Get a grip on meme coin trading. Real-time launch monitoring, instant bundle analysis, and auto-rug detection—executed with iron claws in milliseconds.
       </p>
@@ -83,7 +83,7 @@ export default function Hero() {
       {/* CTA buttons */}
       <div
         ref={ctaRef}
-        className="absolute left-1/2 top-[74%] -translate-x-1/2 flex items-center gap-4 z-40 opacity-0"
+        className="absolute left-1/2 top-[79%] -translate-x-1/2 flex items-center gap-4 z-40 opacity-0"
       >
         <Link
           to="/signup"
