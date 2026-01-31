@@ -97,7 +97,7 @@ export default function Hero() {
           className="inline-flex items-center justify-center border border-claw/40 text-claw hover:bg-claw/10 font-display font-semibold text-sm uppercase tracking-wider px-8 py-4 rounded-xl transition-all duration-300"
         >
           <BookOpen className="mr-2 w-4 h-4" />
-          Read Docs
+          Install
         </Link>
       </div>
 
