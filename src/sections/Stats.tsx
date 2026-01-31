@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { Scan, Shield, AlertTriangle, CheckCircle, Cpu } from 'lucide-react';
+import { Scan, AlertTriangle, CheckCircle, Cpu } from 'lucide-react';
 
 interface DetectionData {
   token: string;

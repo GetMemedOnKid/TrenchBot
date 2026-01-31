@@ -6,9 +6,6 @@ import {
   Calendar,
   Clock,
   User,
-  Tag,
-  TrendingUp,
-  Shield,
   Zap,
   ChevronRight
 } from 'lucide-react';
