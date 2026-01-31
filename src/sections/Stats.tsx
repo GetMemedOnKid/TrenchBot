@@ -22,8 +22,6 @@ export default function Stats() {
   const sectionRef = useRef<HTMLElement>(null);
   const dashboardRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
-  const topImageRef = useRef<HTMLDivElement>(null);
-  const bottomImageRef = useRef<HTMLDivElement>(null);
   const [detections, setDetections] = useState(initialDetections);
 
   // Simulate live detection updates
@@ -75,10 +73,8 @@ export default function Stats() {
     const section = sectionRef.current;
     const dashboard = dashboardRef.current;
     const text = textRef.current;
-    const topImage = topImageRef.current;
-    const bottomImage = bottomImageRef.current;
 
-    if (!section || !dashboard || !text || !topImage || !bottomImage) return;
+    if (!section || !dashboard || !text) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -91,14 +87,6 @@ export default function Stats() {
             gsap.fromTo(text,
               { x: 100, opacity: 0 },
               { x: 0, opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.1 }
-            );
-            gsap.fromTo(topImage,
-              { y: -30, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.15 }
-            );
-            gsap.fromTo(bottomImage,
-              { y: 50, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.2 }
             );
             observer.disconnect();
           }
@@ -148,22 +136,20 @@ export default function Stats() {
           {detections.map((detection, index) => (
             <div
               key={index}
-              className={`flex items-center justify-between p-4 rounded-xl bg-dark-secondary/50 border transition-colors ${
-                detection.status === 'risky'
-                  ? 'border-danger/30 bg-danger/5'
-                  : detection.status === 'analyzing'
+              className={`flex items-center justify-between p-4 rounded-xl bg-dark-secondary/50 border transition-colors ${detection.status === 'risky'
+                ? 'border-danger/30 bg-danger/5'
+                : detection.status === 'analyzing'
                   ? 'border-warning/30 bg-warning/5'
                   : 'border-claw/10 hover:border-claw/20'
-              }`}
+                }`}
             >
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                  detection.status === 'risky'
-                    ? 'bg-danger/20'
-                    : detection.status === 'analyzing'
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${detection.status === 'risky'
+                  ? 'bg-danger/20'
+                  : detection.status === 'analyzing'
                     ? 'bg-warning/20'
                     : 'bg-success/20'
-                }`}>
+                  }`}>
                   {detection.status === 'risky' ? (
                     <AlertTriangle className="w-5 h-5 text-danger" />
                   ) : detection.status === 'analyzing' ? (
@@ -185,13 +171,12 @@ export default function Stats() {
                 </div>
               </div>
               <div className="text-right">
-                <p className={`font-mono text-xs uppercase tracking-wider ${
-                  detection.status === 'risky'
-                    ? 'text-danger'
-                    : detection.status === 'analyzing'
+                <p className={`font-mono text-xs uppercase tracking-wider ${detection.status === 'risky'
+                  ? 'text-danger'
+                  : detection.status === 'analyzing'
                     ? 'text-warning'
                     : 'text-success'
-                }`}>
+                  }`}>
                   {detection.status === 'analyzing' ? 'Analyzing...' : detection.status}
                 </p>
                 <p className="font-mono text-[10px] text-text-secondary">
@@ -227,32 +212,7 @@ export default function Stats() {
         </p>
       </div>
 
-      {/* Right top small image - positioned above text */}
-      <div
-        ref={topImageRef}
-        className="absolute left-[56vw] top-[14vh] w-[18vw] h-[14vh] rounded-xl overflow-hidden"
-      >
-        <img
-          src="/images/stats_keyboard.png"
-          alt="Keyboard"
-          className="w-full h-full object-cover"
-        />
-      </div>
 
-      {/* Right bottom small image */}
-      <div
-        ref={bottomImageRef}
-        className="absolute left-[56vw] top-[68vh] w-[18vw] h-[18vh] rounded-xl overflow-hidden"
-      >
-        <img
-          src="/images/stats_wires.png"
-          alt="Wires"
-          className="w-full h-full object-cover"
-        />
-      </div>
-
-      {/* Connecting line */}
-      <div className="absolute left-[50vw] top-[40vh] w-[6vw] h-px bg-gradient-to-r from-claw/10 to-transparent" />
     </section>
   );
 }

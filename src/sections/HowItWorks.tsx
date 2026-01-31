@@ -7,17 +7,15 @@ export default function HowItWorks() {
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
-  const smallImageRef = useRef<HTMLDivElement>(null);
   const stepRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     const image = imageRef.current;
     const text = textRef.current;
-    const smallImage = smallImageRef.current;
     const step = stepRef.current;
 
-    if (!section || !image || !text || !smallImage || !step) return;
+    if (!section || !image || !text || !step) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -30,10 +28,6 @@ export default function HowItWorks() {
             gsap.fromTo(text,
               { x: 100, opacity: 0 },
               { x: 0, opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.1 }
-            );
-            gsap.fromTo(smallImage,
-              { y: 50, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.2 }
             );
             gsap.fromTo(step,
               { scale: 0.9, opacity: 0 },
@@ -70,7 +64,7 @@ export default function HowItWorks() {
         <img
           src="/images/howitworks_portrait.png"
           alt="How it works"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
         />
         {/* Target bracket overlay */}
         <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -135,17 +129,7 @@ export default function HowItWorks() {
         </span>
       </div>
 
-      {/* Right bottom small image */}
-      <div
-        ref={smallImageRef}
-        className="absolute left-[56vw] top-[62vh] w-[20vw] h-[22vh] rounded-xl overflow-hidden"
-      >
-        <img
-          src="/images/howitworks_lens.png"
-          alt="Lens detail"
-          className="w-full h-full object-cover"
-        />
-      </div>
+
     </section>
   );
 }

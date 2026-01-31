@@ -22,9 +22,9 @@ export default function Hero() {
     const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
     tl.fromTo(robot,
-        { scale: 0.92, y: 24, opacity: 0 },
-        { scale: 1, y: 0, opacity: 1, duration: 0.9 }
-      )
+      { scale: 0.92, y: 24, opacity: 0 },
+      { scale: 1, y: 0, opacity: 1, duration: 0.9 }
+    )
       .fromTo(title,
         { y: 40, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.8 },
@@ -61,7 +61,7 @@ export default function Hero() {
         ref={robotRef}
         src="/images/hero_robot.png"
         alt="ClenchBot"
-        className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[52vw] max-w-[760px] z-10"
+        className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[52vw] max-w-[760px] z-10 object-contain"
       />
 
       {/* Title overlay */}

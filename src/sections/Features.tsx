@@ -6,15 +6,13 @@ export default function Features() {
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
-  const smallImageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     const image = imageRef.current;
     const text = textRef.current;
-    const smallImage = smallImageRef.current;
 
-    if (!section || !image || !text || !smallImage) return;
+    if (!section || !image || !text) return;
 
     // Intersection observer for entrance animation
     const observer = new IntersectionObserver(
@@ -28,10 +26,6 @@ export default function Features() {
             gsap.fromTo(text,
               { x: 100, opacity: 0 },
               { x: 0, opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.1 }
-            );
-            gsap.fromTo(smallImage,
-              { y: 50, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.2 }
             );
             observer.disconnect();
           }
@@ -65,7 +59,7 @@ export default function Features() {
         <img
           src="/images/feature_portrait.png"
           alt="Feature"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
         />
         {/* Grid overlay */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,71,87,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,71,87,0.03)_1px,transparent_1px)] bg-[size:20px_20px] opacity-40" />
@@ -101,17 +95,7 @@ export default function Features() {
         </div>
       </div>
 
-      {/* Right bottom small image */}
-      <div
-        ref={smallImageRef}
-        className="absolute left-[58vw] top-[62vh] w-[18vw] h-[22vh] rounded-xl overflow-hidden"
-      >
-        <img
-          src="/images/tech_closeup.png"
-          alt="Tech detail"
-          className="w-full h-full object-cover"
-        />
-      </div>
+
     </section>
   );
 }
