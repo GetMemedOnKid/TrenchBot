@@ -52,19 +52,19 @@ export default function Hero() {
       className="relative isolate w-full h-screen overflow-hidden snap-start snap-always"
     >
       {/* Background glow behind robot */}
-      <div className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] max-w-[800px] max-h-[800px]">
+      <div className="absolute left-1/2 top-[28%] -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vw] max-w-[600px] max-h-[600px]">
         <div className="w-full h-full rounded-full bg-claw/10 blur-[120px]" />
       </div>
 
-      {/* Robot image */}
+      {/* Robot image - above text */}
       <img
         ref={robotRef}
         src="/images/hero_robot.png"
         alt="ClenchBot"
-        className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 w-[52vw] max-w-[760px] z-10 object-contain"
+        className="absolute left-1/2 top-[28%] -translate-x-1/2 -translate-y-1/2 w-[32vw] max-w-[380px] z-10 object-contain"
       />
 
-      {/* Title overlay */}
+      {/* Title below robot */}
       <h1
         ref={titleRef}
         className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 font-display text-[clamp(44px,8vw,120px)] font-bold uppercase tracking-tight text-text-primary z-20 text-glow whitespace-nowrap"
@@ -75,7 +75,7 @@ export default function Hero() {
       {/* Subtitle */}
       <p
         ref={subtitleRef}
-        className="absolute left-1/2 top-[72%] -translate-x-1/2 w-[min(52vw,720px)] text-center text-text-secondary text-[clamp(14px,1.2vw,18px)] leading-relaxed z-20"
+        className="absolute left-1/2 top-[66%] -translate-x-1/2 w-[min(52vw,720px)] text-center text-text-secondary text-[clamp(14px,1.2vw,18px)] leading-relaxed z-20"
       >
         Get a grip on meme coin trading. Real-time launch monitoring, instant bundle analysis, and auto-rug detection—executed with iron claws in milliseconds.
       </p>
@@ -83,7 +83,7 @@ export default function Hero() {
       {/* CTA buttons */}
       <div
         ref={ctaRef}
-        className="absolute left-1/2 top-[82%] -translate-x-1/2 flex items-center gap-4 z-40"
+        className="absolute left-1/2 top-[78%] -translate-x-1/2 flex items-center gap-4 z-40"
       >
         <Link
           to="/signup"
